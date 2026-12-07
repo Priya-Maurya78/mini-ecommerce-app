@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore — Mini E-Commerce App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">⚡ TechStore</div>
+    <button id="cart-toggle-btn" class="cart-btn" aria-label="Open shopping cart">
+      🛒 Cart <span id="cart-badge" class="badge">0</span>
+    </button>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="container">
+    <!-- Left: Product Catalog -->
+    <section class="catalog-section">
+      <div class="section-header">
+        <h1>Featured Products</h1>
+        <p>Select items to add them to your shopping cart</p>
+      </div>
+      <div id="product-grid" class="product-grid">
+        <!-- Products dynamically injected via JS -->
+      </div>
+    </section>
+
+    <!-- Right: Interactive Shopping Cart -->
+    <aside class="cart-sidebar" id="cart-sidebar">
+      <h2>Your Cart</h2>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-msg">Your cart is currently empty.</p>
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Total Items:</span>
+          <strong id="total-items">0</strong>
+        </div>
+        <div class="summary-row total-price-row">
+          <span>Total Price:</span>
+          <strong id="total-price">₹0</strong>
+        </div>
+        <button id="checkout-btn" class="checkout-btn" disabled>
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal Checkout Preview -->
+  <div id="checkout-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">Order Summary Preview</h2>
+        <button id="close-modal-btn" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div id="modal-order-list" class="modal-order-list">
+        <!-- Order receipt items injected via JS -->
+      </div>
+
+      <div class="modal-total">
+        <span>Grand Total:</span>
+        <strong id="modal-grand-total">₹0</strong>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancel-order-btn" class="btn-secondary">Back to Cart</button>
+        <button id="confirm-order-btn" class="btn-primary">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
